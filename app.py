@@ -1153,31 +1153,12 @@ with right:
             else:
                 fig_params = {"slope": st.session_state.slope, "intercept": st.session_state.intercept}
 
-
-            try:
-                fig = make_figure(
-                    st.session_state.model_type, fig_params,
-                    st.session_state.OD, st.session_state.concentration,
-                    sample_points, units=st.session_state.units
-                )
-
-                st.write("Figure created:", fig is not None)
-                st.write("Axes:", len(fig.axes))
-
-                buf = io.BytesIO()
-                fig.savefig(buf, format="png", dpi=150)
-                png_data = buf.getvalue()
-
-                st.write("PNG size:", len(png_data), "bytes")
-
-                st.pyplot(fig, use_container_width=True)
-                st.image(png_data, caption="Test: same figure rendered as PNG")
-
-                plt.close(fig)
-
-            except Exception as e:
-                st.exception(e)
-
+            fig = make_figure(
+                st.session_state.model_type, fig_params,
+                st.session_state.OD, st.session_state.concentration,
+                sample_points, units=st.session_state.units
+            )
+            st.pyplot(fig, use_container_width=True)
 
             if skipped_other_fit:
                 st.caption(f"{skipped_other_fit} point(s) skipped — calculated against a previous curve fit.")
