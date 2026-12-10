@@ -3,3 +3,4 @@ numpy==2.5.1
 pandas==3.0.5
 scipy==1.18.0
 streamlit==1.60.0
+starlette==1.4.1
